@@ -12,7 +12,7 @@ requirements:
 	${PIP} install -r requirements.txt
 
 run:
-	${PYTHON3} main.py
+	${PYTHON3} server.py
 
 setup:
 	make clear
@@ -20,4 +20,4 @@ setup:
 	make requirements
 
 test:
-	${TEST}
+	${TEST} -v ./test_controllers.py
