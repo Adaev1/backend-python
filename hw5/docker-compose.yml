@@ -1,0 +1,25 @@
+services:
+  db:
+    build: ./storage
+    container_name: comments-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: comments_service
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: comments-web
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+
+volumes:
+  pgdata:
